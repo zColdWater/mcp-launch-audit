@@ -1,0 +1,8 @@
+# Local publishing tool binary (never commit)
+bin/mcp-publisher
+bin/mcp-publisher.exe
+node_modules/
+.env
+.env.*
+.DS_Store
+.mcpregistry_*

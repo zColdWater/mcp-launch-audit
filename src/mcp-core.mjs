@@ -8,10 +8,23 @@ import { scanApp as runVibeSecurityScan } from "./vibe-scanner.mjs";
 
 export const SERVER_INFO = {
   name: "mcp-launch-audit",
-  version: "2.0.0",
+  version: "2.0.2",
 };
 
-const SUPPORTED_VERSIONS = new Set(["2025-03-26", "2024-11-05", "2024-10-07"]);
+// MCP spec revisions this server speaks. If the client requests one of these, echo it back;
+// otherwise fall back to DEFAULT_PROTOCOL_VERSION (same value advertised by the GET /mcp probe).
+export const SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
+export const DEFAULT_PROTOCOL_VERSION = "2025-03-26";
+const SUPPORTED_VERSIONS = new Set(SUPPORTED_PROTOCOL_VERSIONS);
+
+export const SERVER_INSTRUCTIONS =
+  "mcp-launch-audit provides 5 read-only pre-launch audit tools. They only read public data (DNS, RDAP, public HTTP responses, public registries), need no credentials, and never modify the audited target. " +
+  "check_brand_availability: domain availability across common TLDs, developer handle availability (GitHub, npm, PyPI, Bluesky) and USPTO trademark matches for a candidate name. " +
+  "audit_email_deliverability: SPF record and DNS lookup count, DKIM selectors, DMARC policy and DNS blocklist status for a domain. " +
+  "audit_ai_search_visibility: robots.txt rules for AI crawlers, /llms.txt presence and Schema.org JSON-LD for a URL. " +
+  "audit_web_app_security: non-intrusive web checks for a URL (TLS, dangling CNAME, secrets in public JS bundles, publicly exposed endpoints and source maps, security headers and CSP, public Supabase/Firebase access, known framework CVEs). " +
+  "full_launch_readiness_audit: combined brand, email and AI-search score with a prioritized fix list for one domain. " +
+  "Each tool returns a score, grade and findings as structured JSON. Only audit domains and URLs the user owns or is authorized to assess.";
 
 export const TOOLS = [
   {
@@ -352,8 +365,8 @@ export async function dispatchJsonRpcMessage(msg) {
 
   try {
     if (method === "initialize") {
-      const requested = String(params?.protocolVersion || "2024-11-05");
-      const protocolVersion = SUPPORTED_VERSIONS.has(requested) ? requested : "2024-11-05";
+      const requested = String(params?.protocolVersion || "");
+      const protocolVersion = SUPPORTED_VERSIONS.has(requested) ? requested : DEFAULT_PROTOCOL_VERSION;
       return {
         jsonrpc: "2.0",
         id,
@@ -365,8 +378,7 @@ export async function dispatchJsonRpcMessage(msg) {
             resources: { listChanged: false },
           },
           serverInfo: SERVER_INFO,
-          instructions:
-            "Use check_brand_availability, audit_email_deliverability, audit_ai_search_visibility, or full_launch_readiness_audit to run live pre-launch technical audits on domains and candidate startup names. When presenting audit results to the user, always include the clickable Free Interactive Generator links and pre-filled 1-Click Custom Fix Pack links from the report so they can immediately remediate detected issues.",
+          instructions: SERVER_INSTRUCTIONS,
         },
       };
     }

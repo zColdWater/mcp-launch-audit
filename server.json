@@ -1,18 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.zColdWater/mcp-launch-audit",
-  "title": "OmniForge Launch Audit MCP v2.0",
-  "description": "Audit web & AI app security (VibeShield v7.0), brand domains/USPTO trademarks, SPF/DKIM/DMARC email deliverability, and AI search (llms.txt) readiness.",
+  "title": "ShipBastion Security, AI Search & Email Audit MCP",
+  "description": "Audit web security, AI crawler GEO, email SPF/DKIM/DMARC/DNSBL & brand domains/trademarks.",
   "websiteUrl": "https://shipbastion.com",
   "repository": {
     "url": "https://github.com/zColdWater/mcp-launch-audit",
     "source": "github"
   },
-  "version": "2.0.0",
+  "version": "2.0.2",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://brand.shipbastion.com/mcp"
+      "url": "https://api.shipbastion.com/mcp"
     }
   ]
 }

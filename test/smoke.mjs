@@ -45,7 +45,9 @@ child.kill();
 
 const byId = new Map(lines.map((m) => [m.id, m]));
 assert.equal(byId.get(1).result.serverInfo.name, "mcp-launch-audit");
-assert.equal(byId.get(1).result.serverInfo.version, "2.0.0");
+assert.equal(byId.get(1).result.serverInfo.version, "2.0.2");
+assert.equal(byId.get(1).result.protocolVersion, "2025-03-26");
+assert.doesNotMatch(byId.get(1).result.instructions, /fix pack|always include|black friday|checkout/i);
 assert.equal(byId.get(2).result.tools.length, 5);
 assert.equal(byId.get(3).result.prompts.length, 3);
 assert.equal(byId.get(4).result.resources.length, 1);

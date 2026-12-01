@@ -1,11 +1,11 @@
-# mcp-launch-audit (`v2.0.0`)
+# mcp-launch-audit (`v2.0.2`)
 
 [![zColdWater/mcp-launch-audit MCP server](https://glama.ai/mcp/servers/zColdWater/mcp-launch-audit/badges/score.svg)](https://glama.ai/mcp/servers/zColdWater/mcp-launch-audit)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen.svg)](https://nodejs.org)
 [![Dependencies: 0](https://img.shields.io/badge/dependencies-0-success.svg)](./package.json)
-[![MCP Protocol](https://img.shields.io/badge/MCP-2025--03--26%20%7C%202024--11--05-7c3aed.svg)](https://modelcontextprotocol.io)
-[![OmniForge Launch Score](https://api.shipbastion.com/v1/badge/suite.svg?domain=shipbastion.com)](https://zcoldwater.github.io/omniforge-skills/black-friday-2026-developer-security-deal.html)
+[![MCP Protocol](https://img.shields.io/badge/MCP-2025--06--18%20%7C%202025--03--26%20%7C%202024--11--05-7c3aed.svg)](https://modelcontextprotocol.io)
+[![OmniForge Launch Score](https://api.shipbastion.com/v1/badge/suite.svg?domain=shipbastion.com)](https://shipbastion.com/)
 [![Live VibeShield Score](https://shipbastion.com/api/badge.svg?url=shipbastion.com)](https://shipbastion.com/?url=https://shipbastion.com/)
 [![AI Search Readiness](https://cite.shipbastion.com/api/badge?url=cite.shipbastion.com)](https://cite.shipbastion.com/?url=https://cite.shipbastion.com/)
 [![Email Security](https://inbox.shipbastion.com/badge/inbox/stripe.com.svg)](https://inbox.shipbastion.com/?domain=stripe.com)
@@ -28,7 +28,7 @@ Works out of the box with **zero API keys**, **zero `npm` sub-dependencies**, an
 - **Companion 50-Skill Pack (`skills.sh`):** `npx skills add zColdWater/omniforge-skills` ([50 Interactive Guides](https://zcoldwater.github.io/omniforge-skills/) · [skills.sh Registry](https://www.skills.sh/zColdWater/omniforge-skills))
 - **Zero-Install 1-Line Terminal Audit (`cli.sh`):** `curl -fsSL https://shipbastion.com/cli.sh | sh -s -- --suite yourdomain.com`
 - **2026 Flagship Empirical Report & Interactive Workbenches:** [390-Audit Report Hub](https://zcoldwater.github.io/omniforge-skills/state-of-ai-startup-infrastructure-2026.html) · [24-Point Pre-Launch Checklist](https://zcoldwater.github.io/omniforge-skills/pre-launch-security-checklist-2026.html) · [Live README SVG Badge Studio](https://zcoldwater.github.io/omniforge-skills/launch-score-badge-generator.html) · [3-Year TCO Calculator](https://zcoldwater.github.io/omniforge-skills/saas-security-tco-calculator-2026.html) · [Vibe-Coding Security Cheat Sheet (8 Fix Prompts)](https://zcoldwater.github.io/omniforge-skills/vibecoding-security-cheat-sheet-2026.html)
-- **Black Friday 2026 Developer Deal Stack ($2 Single / $5 Complete 3-in-1 Suite — 83% OFF, One-Time):** [View Deal Stack](https://zcoldwater.github.io/omniforge-skills/black-friday-2026-developer-security-deal.html)
+- **Agent Instructions (`SKILL.md`):** [shipbastion.com/SKILL.md](https://shipbastion.com/SKILL.md) — drop-in usage guide for Claude Code, Cursor, Codex and other coding agents
 
 ---
 
@@ -58,7 +58,17 @@ claude mcp add launch-audit -- npx -y github:zColdWater/mcp-launch-audit
 ### Option B: Zero-Install Remote Streamable-HTTP Endpoint
 
 ```bash
-claude mcp add --transport http launch-audit https://brand.shipbastion.com/mcp
+claude mcp add --transport http launch-audit https://api.shipbastion.com/mcp
+```
+
+Or in any MCP client config:
+
+```json
+{
+  "mcpServers": {
+    "launch-audit": { "type": "http", "url": "https://api.shipbastion.com/mcp" }
+  }
+}
 ```
 
 ### Option C: Docker
@@ -80,7 +90,20 @@ docker run -i --rm mcp-launch-audit
 | `audit_ai_search_visibility` | `/robots.txt` rules across 8 AI search crawlers (`OAI-SearchBot`, `GPTBot`, `PerplexityBot`, `ClaudeBot`, etc.), `/llms.txt` & `/llms-full.txt` validation, and Schema.org JSON-LD extraction | `0-100` AI Search (GEO) Score + visibility gaps |
 | `full_launch_readiness_audit` | Runs Brand + Email DNS + AI Search pillars in parallel on a production domain | Weighted `0-100` Launch Scorecard + prioritized checklist |
 
-All tools are strictly **read-only** (`readOnlyHint: true`, `destructiveHint: false`).
+All tools are strictly **read-only** (`readOnlyHint: true`, `destructiveHint: false`). They only read public data (DNS, RDAP, public HTTP responses, public registries), need no credentials, and never modify the audited target. Only audit domains and URLs you own or are authorized to assess.
+
+---
+
+## Remote Endpoint Reference
+
+| Item | Value |
+| :--- | :--- |
+| Endpoint | `https://api.shipbastion.com/mcp` (Streamable HTTP, JSON responses; `GET /mcp` returns a discovery probe) |
+| Server | `mcp-launch-audit` `2.0.2` — Official MCP Registry ID `io.github.zColdWater/mcp-launch-audit` |
+| Protocol versions | `2025-06-18`, `2025-03-26`, `2024-11-05` (the client's requested version is echoed back; otherwise `2025-03-26`) |
+| Capabilities | `tools` (5), `prompts` (3), `resources` (1) |
+| Auth | None |
+| Agent docs | [`https://shipbastion.com/SKILL.md`](https://shipbastion.com/SKILL.md) |
 
 ---
 
